@@ -1,0 +1,20 @@
+{% extends "FoodRecommendation/base.html" %}
+{% block title %}Rekomendasi{% endblock %}
+{% block content %}
+  <h1 class="text-xl font-semibold mb-4">Rekomendasi untukmu</h1>
+  <div class="space-y-4">
+    {% for r in recipes %}
+      <a href="{% url 'recipe-detail' r.spoonacular_id %}" class="block bg-white rounded-lg shadow-sm overflow-hidden">
+        <div class="flex">
+          <img src="{{ r.image }}" class="w-32 h-24 object-cover" />
+          <div class="p-3 flex-1">
+            <div class="font-medium">{{ r.title }}</div>
+            <div class="text-xs text-gray-500">{{ r.ready_in_minutes }} min • {{ r.servings }} porsi</div>
+          </div>
+        </div>
+      </a>
+    {% empty %}
+      <p>Tidak ada resep.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "FoodRecommendation/base.html" %}
+
+{% block title %}Daftar - ResepApp{% endblock %}
+
+{% block content %}
+  <div class="max-w-xl mx-auto">
+    <h1 class="text-xl font-semibold mb-4">Buat akun</h1>
+
+    <form method="post" class="space-y-4 bg-white p-4 rounded-md shadow-sm">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <div>
+        {{ form.username.label_tag }}<br/>
+        {{ form.username }}
+        {% if form.username.errors %}<div class="text-red-600 text-sm">{{ form.username.errors }}</div>{% endif %}
+      </div>
+
+      <div>
+        {{ form.email.label_tag }}<br/>
+        {{ form.email }}
+        {% if form.email.errors %}<div class="text-red-600 text-sm">{{ form.email.errors }}</div>{% endif %}
+      </div>
+
+      <div>
+        {{ form.password1.label_tag }}<br/>
+        {{ form.password1 }}
+        {% if form.password1.errors %}<div class="text-red-600 text-sm">{{ form.password1.errors }}</div>{% endif %}
+      </div>
+
+      <div>
+        {{ form.password2.label_tag }}<br/>
+        {{ form.password2 }}
+        {% if form.password2.errors %}<div class="text-red-600 text-sm">{{ form.password2.errors }}</div>{% endif %}
+      </div>
+
+      <hr />
+
+      <div>
+        {{ form.liked_cuisines.label_tag }}<br/>
+        {{ form.liked_cuisines }}
+      </div>
+
+      <div>
+        {{ form.liked_ingredients.label_tag }}<br/>
+        {{ form.liked_ingredients }}
+      </div>
+
+      <div>
+        <label class="font-semibold">Allergen (optional)</label>
+        <div class="mt-1">
+          {{ form.allergens }}
+        </div>
+      </div>
+
+      <div>
+        <label class="font-semibold">Health conditions (optional)</label>
+        <div class="mt-1">
+          {{ form.health_conditions }}
+        </div>
+      </div>
+
+      <div>
+        <button type="submit" class="px-4 py-2 bg-teal-600 text-white rounded">Daftar</button>
+        <a href="{% url 'login' %}" class="ml-3 text-sm text-gray-600">Sudah punya akun? Masuk</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

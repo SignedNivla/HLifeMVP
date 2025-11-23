@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login HLife</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0; padding: 0;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; background-color: #f3f3f3;
+        }
+        .container {
+            background: white; padding: 20px;
+            max-width: 350px; width: 100%;
+            border-radius: 12px;
+            box-shadow: 0px 0px 10px #ddd;
+        }
+        input {
+            width:100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; margin-top: 6px;
+        }
+        button {
+            background: #28a745; color: white; border: none;
+            padding: 10px; width: 100%; border-radius: 6px;
+            margin-top: 15px; cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover { background: #218838; }
+        .error-message {
+            background: #ffdddd; color:#b20000;
+            padding: 10px; border-radius: 6px;
+            margin-bottom: 10px; font-size: 0.9em;
+        }
+        a { text-decoration: none; color: #0066cc; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>HLife Login</h2>
+
+    {% if form.errors %}
+      <div class="error-message">
+        Username atau password salah.
+      </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <label>Username</label>
+        {{ form.username }}
+
+        <label>Password</label>
+        {{ form.password }}
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p style="margin-top:10px; font-size:0.9em;">
+        Belum punya akun? <a href="/signup/">Daftar</a>
+    </p>
+</div>
+</body>
+</html>

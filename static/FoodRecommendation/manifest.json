@@ -1,0 +1,9 @@
+{
+  "short_name": "Resep",
+  "name": "Resep Mobile",
+  "start_url": "/",
+  "display": "standalone",
+  "icons": [],
+  "background_color": "#ffffff",
+  "theme_color": "#0ea5a4"
+}
